@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdulrahman | - Vurriculum Vitae - </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#0a0a0a;
+  --card:#111;
+  --accent:#0a84ff;
+  --text:#fff;
+  --muted:#aaa;
+}
+
+/* Reset & Base */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+a{text-decoration:none;}
+
+/* HEADER */
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(20px);
+z-index:1000;
+}
+
+header h2{font-weight:800;letter-spacing:2px;font-size:24px}
+
+nav a{
+color:var(--muted);
+text-decoration:none;
+margin-left:25px;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--accent);
+text-shadow:0 0 10px var(--accent);
+}
+
+/* SECTIONS */
+section{
+width:100%;
+padding:120px 10%;
+text-align:center;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+section h1{
+margin-bottom:40px;
+font-size:32px;
+}
+
+/* HERO */
+.about-container{
+display:flex;
+align-items:center;
+gap:60px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.about-img{
+width:250px;
+height:250px;
+object-fit:cover;
+border-radius:50%;
+box-shadow:0 0 30px var(--accent);
+border:3px solid var(--accent);
+}
+
+/* CTA BUTTONS */
+.btn{
+padding:12px 30px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+margin:10px;
+font-weight:600;
+transition:.3s;
+}
+
+.primary{
+background:var(--accent);
+color:#fff;
+box-shadow:0 0 15px var(--accent);
+}
+
+.primary:hover{transform:scale(1.05);}
+
+.secondary{
+background:transparent;
+border:1px solid var(--accent);
+color:var(--accent);
+}
+
+.secondary:hover{
+background:var(--accent);
+color:#fff;
+transform:scale(1.05);
+}
+
+/* STATS */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:40px;
+margin-top:50px;
+width:100%;
+max-width:900px;
+}
+
+.stat{
+background:var(--card);
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(10,132,255,.1);
+}
+
+.stat h2{
+font-size:40px;
+color:var(--accent);
+margin-bottom:10px;
+}
+
+.impact-img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:50%;
+margin-bottom:20px;
+border:3px solid var(--accent);
+box-shadow:0 0 20px rgba(10,132,255,.4);
+transition:.3s;
+}
+
+.impact-img:hover{
+transform:scale(1.08);
+box-shadow:0 0 35px var(--accent);
+}
+
+.pdf-buttons{
+margin-top:15px;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.pdf-btn{
+padding:6px 15px;
+background:var(--accent);
+color:#fff;
+text-decoration:none;
+border-radius:20px;
+font-size:12px;
+transition:.3s;
+}
+
+.pdf-btn:hover{transform:scale(1.05);}
+
+/* GLASS CARD */
+.card{
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(10,132,255,.08);
+margin-top:40px;
+max-width:900px;
+text-align:left;
+}
+
+/* TECH STACK */
+.tech-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:20px;
+justify-items:center;
+margin-top:30px;
+}
+
+.tech img{
+width:60px;
+margin-bottom:10px;
+}
+
+.tech p{
+font-weight:600;
+color:var(--text);
+}
+
+/* CONTACT */
+.contact-icons{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:60px;
+margin:20px 0;
+}
+
+.contact-icon{
+font-size:50px;
+color:var(--muted);
+transition:0.3s;
+}
+
+.contact-icon:hover{
+color:var(--accent);
+transform:scale(1.2);
+}
+
+.contact-info{
+text-align:center;
+margin-top:15px;
+color:var(--text);
+font-size:18px;
+}
+
+.contact-info p{
+margin:5px 0;
+}
+
+/* FOOTER */
+footer{
+padding:40px;
+text-align:center;
+color:var(--muted);
+}
+
+/* MODAL IMAGE PREVIEW */
+.img-modal{
+display:none;
+position:fixed;
+z-index:2000;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+max-width:80%;
+max-height:80%;
+border-radius:20px;
+box-shadow:0 0 40px var(--accent);
+}
+
+.close{
+position:absolute;
+top:40px;
+right:60px;
+color:#fff;
+font-size:40px;
+cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+header{padding:20px 40px;}
+.about-container{gap:40px;}
+.contact-icons{gap:40px;}
+.stats{gap:20px;}
+}
+
+@media (max-width:768px){
+header{flex-direction:column;gap:10px;}
+section{padding:120px 5%;}
+.about-container{flex-direction:column;gap:30px;}
+h1{font-size:28px;}
+.contact-icons{gap:30px;}
+}
+
+@media (max-width:480px){
+h1{font-size:24px;}
+.about-img{width:200px;height:200px;}
+.contact-icons{gap:20px;}
+.contact-icon{font-size:40px;}
+.card{padding:20px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>ABDULRAHMAN</h2>
+<nav>
+<a href="#about">About</a>
+<a href="#impact">Impact</a>
+<a href="#stack">Tech Stack</a>
+<a href="#project">Case Study</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="about">
+<div class="about-container">
+<img src="Abod1.jpg" class="about-img" alt="Profile">
+<div>
+<h1> - Vurriculum Vitae - </h1>
+<p id="typing"></p>
+<div class="cta">
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section id="impact">
+<h1>Impact & Achievements</h1>
+<div class="stats">
+<div class="stat">
+<img src="Graduade.jpg" class="impact-img" alt="Project 1">
+
+<p>Projects Completed</p>
+<div class="pdf-buttons">
+<a href="report_M11.pdf" target="_blank" class="pdf-btn">Project 1</a>
+<a href="report_M13.pdf" target="_blank" class="pdf-btn">Project 1.1</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHAT I CAN DO -->
+<section>
+<h1>What I Can Do For Your Company</h1>
+<div class="card">
+<h3>For CTO</h3>
+<p>• Build scalable web applications<br>• Design optimized database systems<br>• Write clean, maintainable architecture</p>
+<br>
+<h3>For CFO</h3>
+<p>• Reduce operational costs through automation<br>• Increase workflow efficiency<br>• Deliver high ROI technical solutions</p>
+</div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack">
+<h1>Tech Stack</h1>
+<div class="tech-grid">
+<div class="tech"><img src="html.png"><p>HTML</p></div>
+<div class="tech"><img src="css.png"><p>CSS</p></div>
+<div class="tech"><img src="Js.png"><p>JavaScript</p></div>
+<div class="tech"><img src="Java.png"><p>Java</p></div>
+<div class="tech"><img src="SQL.png"><p>SQL</p></div>
+<div class="tech"><img src="MS.png"><p>MS</p></div>
+<div class="tech"><img src="تحليل .png"><p>Analysis</p></div>
+</div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="project">
+<h1>Featured Case Study</h1>
+<div class="card">
+<h2>Digital Portfolio Project</h2>
+<p><strong>Owner:</strong> Abdulrahman – Future CTO</p>
+<p><strong>Problem:</strong><br>Traditional CVs are static and fail to showcase real technical skills or measurable impact.</p>
+<p><strong>Objective:</strong><br>Develop an interactive, modern digital portfolio that highlights personal skills, projects, and professional achievements.</p>
+<p><strong>Solution:</strong><br>• Designed a responsive, user-friendly website<br>• Added animated sections: typing effect, counters, and interactive cards<br>• Integrated Tech Stack showcase and downloadable CV<br>• Included direct contact options: Email, Phone, LinkedIn</p>
+<p><strong>Technologies Used:</strong><br>HTML, CSS, JavaScript</p>
+<p><strong>Results:</strong><br>✔ Created a professional online presence<br>✔ Showcased technical and design skills<br>✔ Enhanced personal branding and recruiter engagement</p>
+</div>
+</section>
+
+<!-- VISION -->
+<section>
+<h1>Vision</h1>
+<div class="card">
+<p>I, <strong>Abdulrahman – Future CTO</strong>, envision a future where technology and strategy come together to create impactful digital products.</p>
+<p>My mission is to lead high-performing technical teams, design scalable systems, and build platforms that empower businesses and individuals alike.</p>
+<p>I aim to transform ideas into innovative solutions, delivering measurable growth, real-world impact, and sustainable technological excellence.</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h1>Let’s Build Something Exceptional</h1>
+<div class="contact-icons">
+<a href="tel:+966505864" class="contact-icon" title="Phone"><i class="fas fa-phone"></i></a>
+<a href="mailto:a.shehrics@gmail.com" class="contact-icon" title="Email"><i class="fas fa-envelope"></i></a>
+<a href="https://www.linkedin.com/in/abdulrahman-alshehri-a4a881219/" target="_blank" class="contact-icon" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+</div>
+<div class="contact-info">
+<p>Email: a.shehrics@gmail.com</p>
+<p>Phone: +966504775864</p>
+</div>
+<div class="cta">
+<button class="btn primary">Schedule a Call</button>
+</div>
+</section>
+
+<footer>
+© 2026 Abdulrahman Al Shehri | Website CV
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// Typing Animation
+const text = "A professional website that presents a digital resume in a modern, interactive format .";
+let i = 0;
+function typing(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typing,40);
+}}
+typing();
+
+// Counter Animation
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter=>{
+counter.innerText='0';
+const update=()=>{
+const target=+counter.getAttribute('data-target');
+const c=+counter.innerText;
+const inc=target/100;
+if(c<target){counter.innerText=`${Math.ceil(c+inc)}`;setTimeout(update,20);}
+else{counter.innerText=target;}
+}
+update();
+});
+
+// Image Modal
+const images = document.querySelectorAll(".impact-img");
+const modal = document.createElement('div');
+modal.id="imgModal"; modal.className="img-modal";
+modal.innerHTML=`<span class="close">&times;</span><img class="modal-content" id="modalImg">`;
+document.body.appendChild(modal);
+const modalImg=document.getElementById("modalImg");
+const closeBtn=document.querySelector(".close");
+
+images.forEach(img=>{
+img.addEventListener("click",()=>{
+modal.style.display="flex";
+modalImg.src=img.src;
+});
+});
+
+closeBtn.onclick=function(){modal.style.display="none";}
+modal.onclick=function(e){if(e.target===modal){modal.style.display="none";}}
+</script>
+
+</body>
+</html>
